@@ -1,0 +1,94 @@
+CREATE TABLE RAW_FILE_DATA (
+    BRANC                  VARCHAR2(200),
+    BR_NAME                VARCHAR2(200),
+    BRANCH_ADD             VARCHAR2(500),
+    BR_POST_               VARCHAR2(50),
+    BR                     VARCHAR2(50),
+    BRA                    VARCHAR2(50),
+    BRANCH_PHONE           VARCHAR2(50),
+    BRANC_EMAIL_ID         VARCHAR2(200),
+    SYS                    VARCHAR2(50),
+    ACT_NO                 VARCHAR2(50),
+    CUST_NO                VARCHAR2(50),
+    CR_AMT                 VARCHAR2(50),
+    DR_AMT                 VARCHAR2(50),
+    PROD                   VARCHAR2(50),
+    ST                     VARCHAR2(50),
+    ACCT_OPEN              VARCHAR2(50),
+    TRAN_TYPE              VARCHAR2(50),
+    TRAN_CODE              VARCHAR2(50),
+    TRAN_DATE              VARCHAR2(50),
+    CU                     VARCHAR2(50),
+    TIER_CUS               VARCHAR2(50),
+    PAN                    VARCHAR2(50),
+    ADHAR                  VARCHAR2(50),
+    ID_T                   VARCHAR2(50),
+    ID_NUMBER              VARCHAR2(50),
+    DOB                    VARCHAR2(50),
+    G                      VARCHAR2(10),
+    OCCUPATION_CODE        VARCHAR2(50),
+    CUST_NAME              VARCHAR2(200),
+    FATHER_NAME            VARCHAR2(200),
+    MOB_NO                 VARCHAR2(50),
+    PHONE_NO_RES           VARCHAR2(50),
+    PHONE_NO_BUS           VARCHAR2(50),
+    EMAIL_1                VARCHAR2(200),
+    EMAIL_2                VARCHAR2(200),
+    ADDRESS                VARCHAR2(500),
+    CIT                    VARCHAR2(100),
+    POSTCODE               VARCHAR2(20),
+    STA                    VARCHAR2(10),
+    CO                     VARCHAR2(10)
+);
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-Up Demo App</title>
+<style>
+body{font-family:Arial;padding:15px;background:#f4fff4}
+h2{color:#0a8f08;text-align:center}
+input,select,textarea,button{
+ width:100%;padding:10px;margin:6px 0;font-size:16px}
+button{
+ background:#0a8f08;color:white;border:0;
+ border-radius:6px;font-size:18px}
+</style>
+</head>
+<body>
+
+<h2>📱 Follow-Up Entry</h2>
+
+<input id="name" placeholder="Name">
+<input id="mobile" placeholder="Mobile Number">
+<input type="date" id="followup">
+
+<select id="status">
+  <option>Interested</option>
+  <option>Pending</option>
+  <option>Done</option>
+</select>
+
+<textarea id="remarks" placeholder="Remarks"></textarea>
+<input type="date" id="nextfollowup">
+
+<button onclick="save()">Save Follow-Up</button>
+
+<script>
+function save(){
+ fetch("PASTE_YOUR_SCRIPT_URL_HERE",{
+  method:"POST",
+  body:JSON.stringify({
+   name:name.value,
+   mobile:mobile.value,
+   followup:followup.value,
+   status:status.value,
+   remarks:remarks.value,
+   nextfollowup:nextfollowup.value
+  })
+ }).then(()=>alert("Saved Successfully ✅"));
+}
+</script>
+
+</body>
+</html>
